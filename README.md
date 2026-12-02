@@ -1,8 +1,8 @@
 # Orange theme（橙色主题）
 
 把 DeepSeek Harness Web 界面的强调色改成橙色：发送消息按钮、品牌 logo 与文字（侧栏左上角、新会话 Hero 上方）、
-左侧工作区的文件图标、运行中的「深度求索中」状态（文字、鲸鱼图标与扫光动画，动画本身保持不变），
-以及主按钮、开关、链接、侧栏选中项等同一套强调色。
+左侧工作区的文件图标、运行中的「深度求索中」状态（文字、鲸鱼图标与扫光动画，动画本身保持不变）、
+你自己发出的用户消息气泡底色，以及主按钮、开关、链接、侧栏选中项等同一套强调色。
 
 ## 兼容性
 
@@ -37,6 +37,7 @@
 | `LIGHT_HOVER` / `DARK_HOVER` | 主按钮 hover | `#c2410c` / `#fdba74` |
 | `LIGHT_SEND` / `DARK_SEND` | 发送按钮底色 | `#ea580c` / `#f97316` |
 | `LIGHT_TINT` / `DARK_TINT` | 侧栏选中项底色 | `#ffedd5` / `#7c2d12` |
+| `LIGHT_BUBBLE` / `DARK_BUBBLE` | 用户消息气泡底色 | `#ffedd5` / `#7c2d12` |
 | `LIGHT_DIVING` / `DARK_DIVING` | 「深度求索中」文字与鲸鱼图标 | `#c2410c` / `#fb923c` |
 | `LIGHT_DIVING_SHIMMER` / `DARK_DIVING_SHIMMER` | 「深度求索中」扫光高亮 | `#7c2d12` / `#fdba74` |
 
@@ -62,3 +63,6 @@
 - 「深度求索中」只用两个 token 覆盖 `--dsw-alias-label-deep-diving`（文字与鲸鱼 base 色）和
   `--dsw-alias-label-deep-diving-shimmer`（扫光高亮色）。聊天插件的 `.running` 块把自己的
   `--dsw-alias-label-shimmer` 映射到后者，因此只换颜色，`mask`、`animation`、关键帧全部沿用原样。
+- 用户消息气泡由 shell 的 `.bubble` 规则用 `--dsw-specific-bubble` 填色、文字仍是
+  `--dsw-alias-label-primary`，所以只覆盖这一个 token 即可：浅色/深色下文字对比度都不变，
+  并且同色的「用户气泡」样式（如目标气泡）会一起变橙。

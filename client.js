@@ -33,6 +33,14 @@ window.__ModuleLoader__.load({
     const LIGHT_TINT = '#ffedd5';
     const DARK_TINT = '#7c2d12';
     /**
+     * The user's own message bubble. The shell's `._bubble_*` rule paints it
+     * with `--dsw-specific-bubble` and keeps the text on
+     * `--dsw-alias-label-primary`, so a pale accent tint recolors the bubble
+     * and leaves both label colors readable in either palette.
+     */
+    const LIGHT_BUBBLE = '#ffedd5';
+    const DARK_BUBBLE = '#7c2d12';
+    /**
      * The running Turn's "Deep diving" status ("深度求索中"): its label/whale
      * color and the shade the animated shimmer sweep paints. The chat plugin's
      * `.running` block maps its local `--dsw-alias-label-shimmer` onto the
@@ -47,8 +55,8 @@ window.__ModuleLoader__.load({
     /**
      * Token layer for the orange accents: send/primary buttons, switch and
      * checkbox brand color, accent caret, links, the blue "business" accent,
-     * the active sidebar row tint, the semantic file-type glyphs, and the
-     * running status label plus its shimmer sweep.
+     * the active sidebar row tint, the user's message bubble, the semantic
+     * file-type glyphs, and the running status label plus its shimmer sweep.
      */
     const ACCENT_TOKENS = {
       '--dsw-alias-brand-primary': { light: LIGHT_ACCENT, dark: DARK_ACCENT },
@@ -66,6 +74,7 @@ window.__ModuleLoader__.load({
         light: LIGHT_TINT,
         dark: DARK_TINT,
       },
+      '--dsw-specific-bubble': { light: LIGHT_BUBBLE, dark: DARK_BUBBLE },
       '--dsh-file-type-icon-color': { light: LIGHT_ACCENT, dark: DARK_ACCENT },
       '--dsw-alias-label-deep-diving': { light: LIGHT_DIVING, dark: DARK_DIVING },
       '--dsw-alias-label-deep-diving-shimmer': {
